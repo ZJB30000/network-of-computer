@@ -4,7 +4,7 @@
 
 ## 软件环境
 
-- Python 3.12 或更高版本
+- Python 3.9 或更高版本
 - FastAPI 0.135.2
 - Uvicorn 0.42.0
 - WebSockets 15.0.1

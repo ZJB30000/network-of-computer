@@ -4,7 +4,7 @@ import sqlite3
 from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -94,7 +94,7 @@ class RoomConnections:
         await websocket.accept()
         self._members.setdefault(room_id, {})[websocket] = nickname
 
-    def remove(self, room_id: str, websocket: WebSocket) -> str | None:
+    def remove(self, room_id: str, websocket: WebSocket) -> Optional[str]:
         members = self._members.get(room_id, {})
         nickname = members.pop(websocket, None)
         if not members:
