@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+chat_history.sqlite3
+.venv/
+.env

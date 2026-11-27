@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <title>局域网聊天室</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">聊</div>
+          <div>
+            <div class="brand-name">局域网聊天室</div>
+            <div class="brand-subtitle">同一网络，实时交流</div>
+          </div>
+        </div>
+
+        <section class="sidebar-section">
+          <div class="section-heading">聊天室</div>
+          <nav id="room-list" class="room-list" aria-label="聊天室列表"></nav>
+        </section>
+
+        <section class="sidebar-section member-section">
+          <div class="section-heading member-heading">
+            <span>在线成员</span><span id="member-count" class="count">0</span>
+          </div>
+          <ul id="member-list" class="member-list">
+            <li class="empty-members">进入聊天室后显示</li>
+          </ul>
+        </section>
+
+        <div class="sidebar-bottom">
+          <span class="online-dot"></span>
+          <span>仅在当前局域网内使用</span>
+        </div>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <h1 id="room-title">综合讨论</h1>
+            <p id="room-description">课程与日常交流</p>
+          </div>
+          <div class="connection-pill" id="connection-pill">
+            <span class="status-dot"></span><span id="connection-label">尚未连接</span>
+          </div>
+        </header>
+
+        <div class="chat-notice">欢迎使用局域网聊天室。请保持友善交流。</div>
+        <div id="message-list" class="message-list" role="log" aria-live="polite">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true">聊</div>
+            <strong>开始一段交流</strong>
+            <span>输入昵称并加入聊天室，消息会实时送达房间内的成员。</span>
+          </div>
+        </div>
+
+        <form id="message-form" class="composer">
+          <label class="sr-only" for="message-input">输入消息</label>
+          <textarea id="message-input" rows="1" maxlength="500" placeholder="加入聊天室后输入消息…" disabled></textarea>
+          <div class="composer-footer">
+            <span class="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+            <div class="composer-actions">
+              <span id="char-count" class="char-count">0 / 500</span>
+              <button id="send-button" class="send-button" type="submit" disabled>发送消息 <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="join-dialog" class="join-dialog">
+      <form id="join-form" method="dialog">
+        <div class="dialog-mark" aria-hidden="true">聊</div>
+        <p class="eyebrow">LAN CHAT</p>
+        <h2>加入聊天室</h2>
+        <p class="dialog-copy">选择一个昵称，和同一局域网中的成员开始交流。</p>
+        <label for="nickname-input">你的昵称</label>
+        <input id="nickname-input" name="nickname" maxlength="20" autocomplete="nickname" placeholder="例如：小林" required />
+        <p id="join-error" class="join-error" role="alert"></p>
+        <button class="join-button" type="submit">进入综合讨论</button>
+        <button class="skip-button" id="skip-join" type="button">先看看界面</button>
+      </form>
+    </dialog>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
